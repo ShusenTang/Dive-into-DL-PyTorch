@@ -521,8 +521,8 @@ def train_and_predict_rnn_pytorch(model, num_hiddens, vocab_size, device,
     loss = nn.CrossEntropyLoss()
     optimizer = torch.optim.Adam(model.parameters(), lr=lr)
     model.to(device)
-    state = None
     for epoch in range(num_epochs):
+        state = None
         l_sum, n, start = 0.0, 0, time.time()
         data_iter = data_iter_consecutive(corpus_indices, batch_size, num_steps, device) # 相邻采样
         for X, Y in data_iter:
